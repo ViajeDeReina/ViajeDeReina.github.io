@@ -31,9 +31,13 @@
     /* 매장 들어가기: 장바구니 비우고 메뉴 화면으로 */
     enterStore: function (store) {
       App.state.store = store;
-      App.state.categoryId = store.categories[0].id;
       App.clearCart();
       appEl.style.setProperty('--brand', store.themeColor);
+      if (store.screen) {             // 주문 키오스크가 아닌 전용 화면 (예: 정비소 작업 패널)
+        App.go(store.screen);
+        return;
+      }
+      App.state.categoryId = store.categories[0].id;
       App.go('menu');
     },
 
